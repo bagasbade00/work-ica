@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Semangat Ica ❤️</title>
+<style>
+    body {
+        text-align: center;
+        background: #ffbfd6;
+        overflow: hidden;
+        font-family: "Poppins", sans-serif;
+    }
+
+    #pesan, #loveText {
+        font-size: 30px;
+        display: none;
+        white-space: nowrap;
+        padding-right: 5px;
+        width: fit-content;
+        margin: auto;
+        overflow: hidden;
+        animation: blinkCursor 0.6s infinite;
+        text-shadow: 0 0 10px #ff4d79, 0 0 20px #ff2e63, 0 0 30px #ff0059;
+    }
+
+    #loveText {
+        font-size: 38px;
+        font-weight: bold;
+        color: #ff006f;
+    }
+
+    @keyframes blinkCursor {
+        50% { border-color: transparent; }
+    }
+
+    button {
+        padding: 18px 30px;
+        font-size: 20px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        background: #ff2e63;
+        color: white;
+        transition: 0.3s;
+        margin-top: 40px;
+        box-shadow: 0 0 15px #ff2e63, 0 0 30px #ff6e91;
+    }
+
+    button:hover {
+        transform: scale(1.15);
+        background: #ff0048;
+        box-shadow: 0 0 25px #ff2e63, 0 0 45px #ff6e91;
+    }
+
+    img {
+        width: 200px;
+        display: none;
+        animation: pop 1s ease forwards;
+        margin-top: 25px;
+        filter: drop-shadow(0 0 15px #ff7aa2);
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    .love {
+        position: absolute;
+        font-size: 25px;
+        animation: fall 3s linear infinite;
+        text-shadow: 0 0 8px #ff4d79, 0 0 15px #ff0050;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1 id="pesan"></h1>
+<img id="bearImg" src="https://i.pinimg.com/originals/5e/32/75/5e32759fb8bcbac2fcf0c24daad53e50.gif">
+<h2 id="loveText"></h2>
+
+<button onclick="showMessage()">Klik disini ya 😘</button>
+
+<script>
+function typeEffect(element, text, speed = 80) {
+    let i = 0;
+    element.style.display = "block";
+    let typing = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i === text.length) clearInterval(typing);
+    }, speed);
+}
+
+function showMessage() {
+
+    typeEffect(document.getElementById('pesan'), "❤️ Semangat ya Ica sayang kerjanya ❤️", 70);
+
+    setTimeout(() => {
+        document.getElementById('bearImg').style.display = 'block';
+    }, 1800);
+
+    setTimeout(() => {
+        typeEffect(document.getElementById('loveText'), "💖 I Love You 💖", 90);
+    }, 2500);
+
+    setInterval(() => {
+        let love = document.createElement("div");
+        love.classList.add("love");
+        love.innerHTML = "❤️";
+        love.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(love);
+        setTimeout(() => love.remove(), 3000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
